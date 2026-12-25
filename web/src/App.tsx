@@ -195,8 +195,7 @@ function OverviewPage({ call, summary }: { call: Call; summary?: Summary }) {
   const color = (sev: Severity) => TONE_COLORS[SEVERITY_META[sev].tone];
   const active = s ? Object.values(s.open).reduce((a, b) => a + b, 0) : 0;
   // A week nothing was resolved in keeps the week before, rather than reading as no time at all.
-  let last = 0;
-  const resolveTimes = o ? o.timeToResolve.map((w) => (last = w.minutes ?? last)) : [];
+  const resolveTimes = (o?.timeToResolve ?? []).reduce<number[]>((all, w) => [...all, w.minutes ?? all.at(-1) ?? 0], []);
   const columns: Column<Overview["active"][number]>[] = [
     {
       id: "incident",
