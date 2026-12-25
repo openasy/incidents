@@ -884,23 +884,11 @@ function SettingsPage({ page }: { page: "account" | "members" | "signin" | "toke
   const t = useT();
   const { signOut, can } = useAuth();
   if (page !== "account" && !can("admin")) return <EmptyState title={t("settingsPage.adminsOnly")}>{t("settingsPage.askAnAdminOfThis")}</EmptyState>;
-  const titles = {
-    account: ["Account", "Your profile, password, two-step verification and where you are signed in."],
-    members: [
-      "Members",
-      "Who can sign in to this incidents, and with which role. Viewers read everything; editors also open and run incidents; admins also delete them, and manage members and tokens.",
-    ],
-    signin: [
-      "Sign-in",
-      "Identity providers people can sign in with, such as OpenAsy Identity, Keycloak or Microsoft Entra ID, and which of their groups give which role.",
-    ],
-    tokens: ["API tokens", "For scripts and other products. Each token has one role and an expiry; the secret is shown once."],
-  } as const;
   return (
     <>
       <PageHeader
-        title={titles[page][0]}
-        description={titles[page][1]}
+        title={t(`settingsPage.${page}.title`)}
+        description={t(`settingsPage.${page}.description`)}
         actions={
           page === "account" && (
             <Button icon={<LogOut />} onClick={() => void signOut()}>
